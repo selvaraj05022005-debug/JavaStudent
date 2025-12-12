@@ -1,0 +1,53 @@
+import java.io.Serializable;
+
+public class Student implements Serializable {
+    private int rollNo;
+    private String name;
+    private int age;
+
+    // Constructor
+    public Student(int rollNo, String name, int age) {
+        this.rollNo = rollNo;
+        this.name = name;
+        this.age = age;
+    }
+
+    // Static method to create a Student object from a file line (String)
+    public static Student fromFileString(String line) {
+        String[] parts = line.split(",");
+        if (parts.length == 3) {
+            try {
+                int rollNo = Integer.parseInt(parts[0].trim());
+                String name = parts[1].trim();
+                int age = Integer.parseInt(parts[2].trim());
+                return new Student(rollNo, name, age);
+            } catch (NumberFormatException e) {
+                System.err.println("Error parsing student data: " + line);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    // Getters
+    public int getRollNo() {
+        return rollNo;
+    }
+    public String getName() {
+        return name;
+    }
+    public int getAge() {
+        return age;
+    }
+
+    // Method to convert Student object to a file-storable string (CSV format)
+    public String toFileString() {
+        return rollNo + "," + name + "," + age;
+    }
+
+    // Override toString() for easy printing
+    @Override
+    public String toString() {
+        return String.format("Roll No: %d, Name: %s, Age: %d", rollNo, name, age);
+    }
+}
